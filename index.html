@@ -17,7 +17,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-<link rel="stylesheet" href="app.css?v=1" />
+<link rel="stylesheet" href="app.css?v=2" />
 </head>
 <body>
 
@@ -58,11 +58,14 @@
   </div>
 
   <!-- ── 설치 안내 (한 번만) ── -->
-  <button class="install-banner" id="installBanner" type="button" hidden>
-    <span class="ib-ico" aria-hidden="true">📲</span>
-    <span class="ib-tx"><b>폰 바탕화면에 앱으로 설치</b><small>눌러서 홈 화면에 추가</small></span>
-    <span class="ib-arrow" aria-hidden="true">›</span>
-  </button>
+  <div class="install-banner" id="installBanner" hidden>
+    <button class="ib-main" id="installGo" type="button">
+      <span class="ib-ico" aria-hidden="true">📲</span>
+      <span class="ib-tx"><b>폰 바탕화면에 앱으로 설치</b><small>눌러서 홈 화면에 추가</small></span>
+      <span class="ib-arrow" aria-hidden="true">›</span>
+    </button>
+    <button class="ib-x" id="installClose" type="button" aria-label="설치 안내 닫기">✕</button>
+  </div>
 
   <!-- ── 본문 ── -->
   <main class="view" id="view">
@@ -128,6 +131,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -2,12 +2,12 @@
  * 앱 껍데기(HTML·CSS·JS·아이콘)만 캐시한다.
  * RTDB·사단 허브 등 바깥 주소는 절대 캐시하지 않고 항상 네트워크로 보낸다.
  */
-var VERSION = 'pickle-office-v1';
+var VERSION = 'pickle-office-v2';
 var SHELL = [
   './',
   './index.html',
-  './app.css?v=1',
-  './app.js?v=1',
+  './app.css?v=2',
+  './app.js?v=2',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -410,8 +410,12 @@
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
       window.navigator.standalone === true;
   }
+  var HINT_KEY = 'pickleOffice.installHintOff';
+  function hintOff() {
+    try { return localStorage.getItem(HINT_KEY) === '1'; } catch (e) { return false; }
+  }
   function showInstall(show) {
-    $('installBanner').hidden = !show;
+    $('installBanner').hidden = !show || hintOff();
     $('btnInstall').hidden = !show;
   }
   function initInstall() {
@@ -462,7 +466,11 @@
     });
     $('btnRefresh').addEventListener('click', function () { loadAll({ manual: true }); });
     $('btnInstall').addEventListener('click', installFlow);
-    $('installBanner').addEventListener('click', installFlow);
+    $('installGo').addEventListener('click', installFlow);
+    $('installClose').addEventListener('click', function () {
+      try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+      $('installBanner').hidden = true;
+    });
     $('composer').addEventListener('submit', sendMessage);
     $('jumpNew').addEventListener('click', function () { hideJump(); scrollToBottom(true); });
 
