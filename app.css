@@ -239,6 +239,38 @@ a{color:var(--accent-2)}
   background:var(--accent);color:#fff;font-size:14px;font-weight:800;
 }
 
+/* ── 빠른 호출 칩 (입력창 바로 위) ── */
+.quickbar{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 12px 8px;
+  background:rgba(11,15,23,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+  overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;-ms-overflow-style:none;
+  flex-shrink:0;position:relative;z-index:4;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);
+}
+.quickbar::-webkit-scrollbar{display:none;width:0;height:0}
+.qb-tag{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;padding-right:1px;
+  font-size:11px;font-weight:800;color:var(--warn);letter-spacing:-.3px;white-space:nowrap;
+}
+.qchip{
+  flex:0 0 auto;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;letter-spacing:-.3px;
+  white-space:nowrap;cursor:pointer;
+  transition:transform .12s ease,background .15s ease,border-color .15s ease,color .15s ease;
+}
+.qchip:active{transform:scale(.94)}
+.qchip.on{background:rgba(37,99,235,.24);border-color:rgba(96,165,250,.6);color:#dbeafe}
+.qcmd{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
+.qcmd.on{background:rgba(251,191,36,.2);border-color:rgba(251,191,36,.65);color:#fde68a}
+.app.hide-composer .quickbar{display:none}
+.quickbar + .composer{border-top:0;padding:2px 12px 9px}
+
 /* ── 입력창 ── */
 .composer{
   display:flex;gap:8px;align-items:center;
@@ -288,7 +320,7 @@ a{color:var(--accent-2)}
 /* ── 새 메시지 알약 ── */
 .jump-new{
   position:absolute;left:50%;transform:translateX(-50%);
-  bottom:132px;z-index:7;border:1px solid rgba(96,165,250,.5);
+  bottom:calc(172px + var(--sab));z-index:7;border:1px solid rgba(96,165,250,.5);
   background:var(--accent);color:#fff;border-radius:999px;
   padding:8px 14px;font-size:12.5px;font-weight:800;cursor:pointer;
   box-shadow:0 6px 20px rgba(0,0,0,.45);
@@ -297,7 +329,7 @@ a{color:var(--accent-2)}
 /* ── 토스트 ── */
 .toast{
   position:fixed;left:50%;transform:translateX(-50%) translateY(20px);
-  bottom:calc(96px + var(--sab));z-index:50;
+  bottom:calc(172px + var(--sab));z-index:50;
   max-width:calc(100% - 40px);
   background:#0f1726;border:1px solid var(--border);color:var(--text);
   padding:10px 14px;border-radius:12px;font-size:12.5px;font-weight:700;

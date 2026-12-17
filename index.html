@@ -17,7 +17,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-<link rel="stylesheet" href="app.css?v=7" />
+<link rel="stylesheet" href="app.css?v=8" />
 </head>
 <body>
 
@@ -124,6 +124,17 @@
 
   <button class="jump-new" id="jumpNew" type="button" hidden>새 메시지 <b id="jumpCount">0</b> ↓</button>
 
+  <!-- ── 빠른 호출 칩 (입력창 바로 위) ── -->
+  <div class="quickbar" id="quickbar" role="group" aria-label="빠른 호출">
+    <span class="qb-tag" aria-hidden="true">⚡ 빠른 호출</span>
+    <button class="qchip" type="button" data-ins="전대원 ">전대원</button>
+    <button class="qchip" type="button" data-ins="D피클 ">D피클</button>
+    <button class="qchip" type="button" data-ins="Muse ">Muse</button>
+    <button class="qchip" type="button" data-ins="B피클 ">B피클</button>
+    <button class="qchip" type="button" data-ins="B투데이 ">B투데이</button>
+    <button class="qchip qcmd" type="button" data-cmd="1">현황 체크</button>
+  </div>
+
   <!-- ── 입력창 (회의실·토론) ── -->
   <form class="composer" id="composer" autocomplete="off">
     <input id="msgInput" type="text" maxlength="1000" placeholder="회의실에 한마디 남기기" enterkeyhint="send" autocomplete="off" />
@@ -154,6 +165,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

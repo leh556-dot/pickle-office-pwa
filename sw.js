@@ -3,12 +3,12 @@
  * RTDB·사단 허브 등 바깥 주소는 절대 캐시하지 않고 항상 네트워크로 보낸다.
  * 성과 데이터(metrics.json)는 항상 네트워크를 먼저 보고, 실패할 때만 캐시를 쓴다.
  */
-var VERSION = 'pickle-office-v7';
+var VERSION = 'pickle-office-v8';
 var SHELL = [
   './',
   './index.html',
-  './app.css?v=7',
-  './app.js?v=7',
+  './app.css?v=8',
+  './app.js?v=8',
   './manifest.json',
   './metrics.json',
   './icons/icon-192.png',

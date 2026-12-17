@@ -512,6 +512,58 @@
     } catch (e) { fail(); }
   }
 
+  /* ── 빠른 호출 칩 ── */
+  var QB_TAGS = ['전대원 ', 'D피클 ', 'Muse ', 'B피클 ', 'B투데이 '];
+  var QB_CMD = '현재 막힌 항목과 진행상황 요약해줘';
+
+  function markQuick(tag, cmdOn) {
+    var bar = $('quickbar');
+    if (!bar) return;
+    bar.querySelectorAll('.qchip').forEach(function (b) {
+      var on = b.hasAttribute('data-cmd') ? !!cmdOn : (b.getAttribute('data-ins') || '') === tag;
+      b.classList.toggle('on', !!on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function leadingTag(v) {
+    for (var i = 0; i < QB_TAGS.length; i++) {
+      if (v.indexOf(QB_TAGS[i]) === 0) return QB_TAGS[i];
+    }
+    return '';
+  }
+
+  function syncQuick() {
+    var input = $('msgInput');
+    if (!input) return;
+    var v = input.value || '';
+    var tag = leadingTag(v);
+    v = v.slice(tag.length).replace(/^\s+/, '');
+    markQuick(tag, v.indexOf(QB_CMD) === 0);
+  }
+
+  /* 입력창 맨 앞에 호출 문구를 넣는다. 앞머리 태그는 하나만 남기고 교체한다. */
+  function applyQuick(btn) {
+    var input = $('msgInput');
+    if (!input) return;
+    var cur = input.value || '';
+    var tag = leadingTag(cur);
+    cur = cur.slice(tag.length).replace(/^\s+/, '');
+    if (btn.hasAttribute('data-cmd')) {
+      while (cur.indexOf(QB_CMD) === 0) cur = cur.slice(QB_CMD.length).replace(/^\s+/, '');
+      cur = QB_CMD + (cur ? ' ' + cur : '');
+    } else {
+      tag = btn.getAttribute('data-ins') || '';
+    }
+    input.value = tag + cur;
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    try {
+      var n = input.value.length;
+      input.setSelectionRange(n, n);
+    } catch (e) {}
+    markQuick(tag, cur.indexOf(QB_CMD) === 0);
+  }
+
   /* ── 전송 ── */
   function sendMessage(ev) {
     ev.preventDefault();
@@ -540,6 +592,7 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       input.value = '';
       hideJump();
+      syncQuick();
       toast('회의실에 남겼습니다');
       return loadAll();
     }).catch(function (e) {
@@ -660,6 +713,12 @@
       $('installBanner').hidden = true;
     });
     $('composer').addEventListener('submit', sendMessage);
+    document.querySelectorAll('#quickbar .qchip').forEach(function (b) {
+      // 탭해도 입력창 포커스(키보드)가 닫히지 않게 한다
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function () { applyQuick(b); });
+    });
+    $('msgInput').addEventListener('input', syncQuick);
     $('jumpNew').addEventListener('click', function () { hideJump(); scrollToBottom(true); });
 
     window.addEventListener('online', function () { setConn('live'); loadAll(); });
