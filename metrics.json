@@ -1,0 +1,241 @@
+{
+  "schema": "pickle-metrics/2",
+  "updated_at": "2026-12-17 18:15 KST",
+  "generated_by": "C피클",
+  "rule": "숫자는 실측으로 확인된 값만 넣는다. 확인 안 된 값은 null이고 화면에는 [미확인]으로 나온다. 0은 실제로 0건으로 확인된 경우에만 쓴다. 추정치·꾸민 숫자는 넣지 않는다.",
+  "window_note": "채널마다 측정 창이 다르다. 각 행 basis에 측정일과 창을 적었다.",
+  "groups": [
+    { "id": "blog", "label": "블로그·콘텐츠", "emoji": "📚" },
+    { "id": "shortform", "label": "숏폼·영상 (라인별)", "emoji": "🎬" },
+    { "id": "hotdeal", "label": "특가", "emoji": "🏷️" },
+    { "id": "affiliate", "label": "제휴 링크 (사이트별)", "emoji": "🔗" },
+    { "id": "assets", "label": "에셋 판매처", "emoji": "🎨" },
+    { "id": "store", "label": "스토어", "emoji": "🏪" }
+  ],
+  "adsense": {
+    "account_7d_usd": 2.42,
+    "balance_usd": 18.07,
+    "basis": "2026-12-14 실측",
+    "memo": "계정 전체(타로 블로그 hoohra 포함). lifetopicblog.com은 애드센스 미등록."
+  },
+  "channels": [
+    {
+      "id": "wp", "group": "blog", "name": "라이프토픽 블로그", "emoji": "🌐", "color": "#60a5fa",
+      "published": 64, "published_note": "sitemap 공개 글",
+      "views": 449, "views_note": "GA4 누적(최근 7일 356)",
+      "impressions": 5, "impressions_note": "GSC 7일",
+      "clicks": 0, "ctr": 0,
+      "sales": 0, "gmv_krw": 0, "revenue_krw": 0, "revenue_usd": 0,
+      "basis": "발행 12-17 실측 · 조회 12-10 GA4 · 노출·클릭 12-14 GSC",
+      "memo": "애드센스 미등록이라 수익 0원 고정. 자연검색 유입 0."
+    },
+    {
+      "id": "ts", "group": "blog", "name": "티스토리", "emoji": "📝", "color": "#f59e0b",
+      "published": 102, "published_note": "sitemap 공개 글(최고 /131)",
+      "views": 9738, "views_note": "전체 방문자(오늘 2·어제 5)",
+      "impressions": 452, "impressions_note": "GSC 3개월",
+      "clicks": 20, "ctr": 4.4,
+      "sales": 0, "gmv_krw": 0, "revenue_krw": null, "revenue_usd": 0.11,
+      "basis": "발행·방문 12-17 17:55 실측 · 노출·클릭 12-07 · 애드센스 30일 12-09",
+      "memo": "everythingtopic 30일 애드센스 $0.11. 판매 상품 없음."
+    },
+    {
+      "id": "bg", "group": "blog", "name": "구글 블로거", "emoji": "📰", "color": "#f97316",
+      "published": 62, "published_note": "Atom 피드 totalResults",
+      "views": null, "views_note": "",
+      "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null,
+      "sales": 0, "gmv_krw": 0, "revenue_krw": null, "revenue_usd": null,
+      "basis": "발행 12-17 실측 · 조회·클릭 [미확인]",
+      "memo": "블로거 통계는 로그인 필요. 애드센스는 심사 중(리뷰 요청됨)."
+    },
+    {
+      "id": "naverblog", "group": "blog", "name": "네이버 블로그(체험단)", "emoji": "✍️", "color": "#03c75a",
+      "published": 1, "published_note": "12-09 공개 확인",
+      "views": null, "views_note": "",
+      "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null,
+      "sales": 0, "gmv_krw": 0, "revenue_krw": 0, "revenue_usd": 0,
+      "basis": "12-09 실측 · 누적 글 수 [미확인]",
+      "memo": "체험단 후기 1편. 광고·판매 수익 없음."
+    },
+    {
+      "id": "pt", "group": "blog", "name": "핀터레스트 룸앤무드", "emoji": "📌", "color": "#e11d48",
+      "published": 58, "published_note": "PIN-58까지(12-16)",
+      "views": null, "views_note": "",
+      "impressions": 1044, "impressions_note": "30일 노출",
+      "clicks": 30, "ctr": 2.9,
+      "sales": 0, "gmv_krw": 0, "revenue_krw": 0, "revenue_usd": 0,
+      "basis": "발행 12-16 · 노출·클릭 12-13 실측(30일 창)",
+      "memo": "30일 저장 2·아웃바운드 23·제휴 주문 0."
+    },
+    {
+      "id": "hotdeal", "group": "hotdeal", "name": "특가 사이트", "emoji": "🏷️", "color": "#22d3ee",
+      "published": null, "published_note": "단일 페이지(오늘 특가 구성)",
+      "views": null, "views_note": "",
+      "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null,
+      "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "공개 페이지 12-17 실측(HTTP 200) · 조회·클릭 [미확인]",
+      "memo": "hotdeal.lifetopicblog.com 자체 방문 카운터·애널리틱스 없음."
+    },
+    {
+      "id": "sf-silsoktem-reels", "group": "shortform", "name": "인스타 릴스 · 실속템", "emoji": "📸", "color": "#c084fc",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "A피클 담당(카드뉴스·릴스). 통계를 연 기록이 없어 [미확인]."
+    },
+    {
+      "id": "sf-silsoktem-yt", "group": "shortform", "name": "유튜브 · 실속템", "emoji": "▶️", "color": "#c084fc",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "업로드·통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-silsoktem-tt", "group": "shortform", "name": "틱톡 · 실속템", "emoji": "🎵", "color": "#c084fc",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "업로드·통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-hotdeal-reels", "group": "shortform", "name": "인스타 릴스 · 특가", "emoji": "📸", "color": "#22d3ee",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "업로드·통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-hotdeal-yt", "group": "shortform", "name": "유튜브 · 특가", "emoji": "▶️", "color": "#22d3ee",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "업로드·통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-hotdeal-tt", "group": "shortform", "name": "틱톡 · 특가", "emoji": "🎵", "color": "#22d3ee",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "업로드·통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-studio-reels", "group": "shortform", "name": "인스타 릴스 · 스튜디오", "emoji": "📸", "color": "#a78bfa",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "Studio Forme 라인 숏폼. 통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-studio-yt", "group": "shortform", "name": "유튜브 · 스튜디오", "emoji": "▶️", "color": "#a78bfa",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "Studio Forme 라인 숏폼. 통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-studio-tt", "group": "shortform", "name": "틱톡 · 스튜디오", "emoji": "🎵", "color": "#a78bfa",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "Studio Forme 라인 숏폼. 통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-aiworkshop-reels", "group": "shortform", "name": "인스타 릴스 · AI작업실", "emoji": "📸", "color": "#38bdf8",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "AI작업실 라인 숏폼. 통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-aiworkshop-yt", "group": "shortform", "name": "유튜브 · AI작업실", "emoji": "▶️", "color": "#38bdf8",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "AI작업실 라인 숏폼. 통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "sf-aiworkshop-tt", "group": "shortform", "name": "틱톡 · AI작업실", "emoji": "🎵", "color": "#38bdf8",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "채널 통계 확인 기록 없음", "memo": "AI작업실 라인 숏폼. 통계 기록 없음 → [미확인]."
+    },
+    {
+      "id": "coupang", "group": "affiliate", "name": "쿠팡 파트너스", "emoji": "🧾", "color": "#ef4444",
+      "published": null, "published_note": "제휴 링크 15건(12-09)",
+      "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null,
+      "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "링크 수 12-09 · 클릭·판매·정산 [미확인]",
+      "memo": "쿠팡 파트너스 정산 화면을 확인한 기록이 없음. 총 거래액·실수령 모두 [미확인]."
+    },
+    {
+      "id": "nconnect", "group": "affiliate", "name": "네이버 쇼핑커넥트", "emoji": "🛒", "color": "#22c55e",
+      "published": null, "published_note": "핀·블로그에 제휴 링크로 연결",
+      "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": 120, "ctr": null,
+      "sales": 0, "gmv_krw": 0, "revenue_krw": 0, "revenue_usd": 0,
+      "basis": "12-13 실측(최근 30일)",
+      "memo": "클릭 120 · 판매 0건 · 총 거래액 0원 · 실수령 0원(수수료 10% 이상)."
+    },
+    {
+      "id": "tosslink", "group": "affiliate", "name": "토스 쉐어링크", "emoji": "💙", "color": "#3182f6",
+      "published": null, "published_note": "",
+      "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null,
+      "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "클릭·판매·정산 [미확인]",
+      "memo": "쉐어링크 발급·정산 확인 기록 없음 → [미확인]."
+    },
+    {
+      "id": "gumroad", "group": "assets", "name": "Gumroad", "emoji": "🟣", "color": "#f472b6",
+      "published": null, "published_note": "상품 수 미확인",
+      "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null,
+      "sales": 0, "gmv_krw": 0, "revenue_krw": null, "revenue_usd": 0,
+      "basis": "12-15 실측(당일 판매 0건·0원)",
+      "memo": "수수료 10%+$0.50. 판매 0이라 실수령 $0."
+    },
+    {
+      "id": "kofi", "group": "assets", "name": "Ko-fi", "emoji": "☕", "color": "#fb923c",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "판매·정산 [미확인]", "memo": "판매·정산 확인 기록 없음 → [미확인]."
+    },
+    {
+      "id": "ctee", "group": "assets", "name": "CTEE", "emoji": "🧩", "color": "#34d399",
+      "published": 1, "published_note": "프롬프트팩 1건 등록(11-28)",
+      "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "등록 11-28 · 판매 [미확인]", "memo": "Soft Clay Miniature 3,900원 등록. 판매 기록 없음."
+    },
+    {
+      "id": "designhub", "group": "assets", "name": "디자인허브(미리캔버스)", "emoji": "🎛️", "color": "#facc15",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "로열티 정산 메일 없음(미확인)", "memo": "기여자 배분 35~50%. 정산 대시보드 확인 기록 없음."
+    },
+    {
+      "id": "mapleshop", "group": "assets", "name": "마플샵", "emoji": "🛍️", "color": "#f9a8d4",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "12-13 신규 출고 중지 · 판매 [미확인]", "memo": "동일인 계정 약관 리스크로 비공개 유지 중. 로열티 1%."
+    },
+    {
+      "id": "smartstore", "group": "store", "name": "스마트스토어 호오라", "emoji": "🏪", "color": "#38bdf8",
+      "published": null, "published_note": "", "views": null, "views_note": "", "impressions": null, "impressions_note": "",
+      "clicks": null, "ctr": null, "sales": null, "gmv_krw": null, "revenue_krw": null, "revenue_usd": null,
+      "basis": "판매·정산 [미확인]", "memo": "스마트스토어 정산 자료 없음 → [미확인]."
+    }
+  ],
+  "totals": {
+    "published": 287,
+    "published_channels": 5,
+    "views": 10187,
+    "views_channels": 2,
+    "clicks": 150,
+    "clicks_channels": 2,
+    "sales": 0,
+    "gmv_krw": 0,
+    "revenue_krw": 0,
+    "revenue_usd": 0.11,
+    "rows": 27
+  },
+  "notes": [
+    "총 조회·방문 10,187은 라이프토픽 GA4 누적 449와 티스토리 전체 방문자 9,738의 합이다(측정 정의·창이 다름).",
+    "총 클릭 150은 핀터레스트 30 + 네이버 쇼핑커넥트 120(둘 다 30일 창, 12-13 실측)이다.",
+    "총 거래액·실수령은 확인된 곳이 전부 0건이라 0원이다. 12월 정산 자료는 아직 없다.",
+    "숏폼 12줄·특가·쿠팡 파트너스·토스 쉐어링크·Ko-fi·디자인허브·마플샵·스마트스토어는 계정 통계를 확인한 기록이 없어 [미확인]이다. 숫자를 채우려면 각 계정 통계 화면 확인이 필요하다."
+  ]
+}
