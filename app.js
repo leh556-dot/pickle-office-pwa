@@ -189,16 +189,14 @@
     var active = state.members.filter(function (m) { return m.status === 'working' || m.status === 'meeting'; }).length;
     var meeting = state.members.filter(function (m) { return m.status === 'meeting'; }).length;
     var away = state.members.filter(function (m) { return m.status === 'away'; }).length;
-    var html = [
-      '<span class="chip"><b>' + state.members.length + '</b>명 대원</span>',
-      '<span class="chip ok"><span class="dot"></span><b>' + active + '</b> 활동 중</span>'
-    ];
-    if (meeting) html.push('<span class="chip blue"><b>' + meeting + '</b> 회의 중</span>');
-    if (away) html.push('<span class="chip warn"><b>' + away + '</b> 자리 비움</span>');
-    html.push('<span class="chip">회의 <b>' + state.meeting.length + '</b></span>');
-    html.push('<span class="chip">토론 <b>' + state.debate.length + '</b></span>');
-    html.push('<span class="chip">' + kstNow() + ' 기준</span>');
-    $('stats').innerHTML = html.join('');
+    $('stats').innerHTML = [
+      '<div class="stat"><b>' + state.members.length + '</b><span>대원</span></div>',
+      '<div class="stat ok"><b>' + active + '</b><span>활동 중</span></div>',
+      '<div class="stat blue"><b>' + meeting + '</b><span>회의 중</span></div>',
+      '<div class="stat warn"><b>' + away + '</b><span>자리 비움</span></div>'
+    ].join('');
+    $('cnt-meeting').textContent = state.meeting.length ? state.meeting.length : '';
+    $('cnt-debate').textContent = state.debate.length ? state.debate.length : '';
   }
 
   function renderChat(elId, list) {
@@ -415,8 +413,15 @@
     try { return localStorage.getItem(HINT_KEY) === '1'; } catch (e) { return false; }
   }
   function showInstall(show) {
+    var wasHidden = $('installBanner').hidden;
     $('installBanner').hidden = !show || hintOff();
     $('btnInstall').hidden = !show;
+    // 배너가 나타나 화면 높이가 줄면 대화가 가려지므로, 보고 있던 아래쪽을 유지한다
+    if (wasHidden && !$('installBanner').hidden) {
+      requestAnimationFrame(function () {
+        if (state.tab === 'meeting' || state.tab === 'debate') scrollToBottom();
+      });
+    }
   }
   function initInstall() {
     if (isStandalone()) { showInstall(false); return; }
