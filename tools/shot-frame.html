@@ -10,7 +10,12 @@
 </style>
 </head>
 <body>
-  <!-- 안드로이드 세로(390×844) 실제 렌더를 그대로 띄워 확인·캡처하는 틀. 앱 동작과 무관. -->
-  <iframe src="../index.html#meeting" title="피클 사무실 390x844 미리보기"></iframe>
+  <!-- 안드로이드 세로(390×844) 실제 렌더를 그대로 띄워 확인·캡처하는 틀. 앱 동작과 무관.
+       ?v=3 처럼 캐시를 비우는 값을 넘기면 그 값이 iframe 주소에 붙습니다. -->
+  <iframe id="fr" title="피클 사무실 390x844 미리보기"></iframe>
+  <script>
+    var v = new URLSearchParams(location.search).get('v');
+    document.getElementById('fr').src = '../index.html' + (v ? '?v=' + encodeURIComponent(v) : '') + '#meeting';
+  </script>
 </body>
 </html>
