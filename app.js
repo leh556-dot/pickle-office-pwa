@@ -131,7 +131,7 @@
       state.meeting = normalize(out[1]);
       state.debate = normalize(out[2]);
       render();
-      if (wasFirst) scrollToBottom();
+      if (wasFirst) settleScroll();
       var after = lastKeyOf(state.tab);
       if (!state.firstPaint && before && after && before !== after && state.tab !== 'members' && state.tab !== 'hub') {
         var n = countAfter(activeList(), before);
@@ -291,6 +291,15 @@
     var el = scroller();
     el.scrollTo({ top: el.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
   }
+  /* 글꼴·줄바꿈이 늦게 자리를 잡아도 맨 아래를 놓치지 않게 몇 번 더 맞춘다 */
+  function settleScroll() {
+    if (state.tab !== 'meeting' && state.tab !== 'debate') return;
+    scrollToBottom();
+    requestAnimationFrame(function () { scrollToBottom(); });
+    setTimeout(function () { scrollToBottom(); }, 250);
+    setTimeout(function () { scrollToBottom(); }, 700);
+  }
+
   function showJump(n) {
     var el = $('jumpNew');
     $('jumpCount').textContent = '새 메시지 ' + (n > 0 ? n + '개' : '');
@@ -418,9 +427,7 @@
     $('btnInstall').hidden = !show;
     // 배너가 나타나 화면 높이가 줄면 대화가 가려지므로, 보고 있던 아래쪽을 유지한다
     if (wasHidden && !$('installBanner').hidden) {
-      requestAnimationFrame(function () {
-        if (state.tab === 'meeting' || state.tab === 'debate') scrollToBottom();
-      });
+      settleScroll();
     }
   }
   function initInstall() {
