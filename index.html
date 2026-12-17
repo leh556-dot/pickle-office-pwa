@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2563eb" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="피클 사무실 상황실 — A·B사단 대원 상태와 회의실·토론 기록을 폰에서 한눈에" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="피클사무실" />
+<meta name="format-detection" content="telephone=no" />
+<title>피클 사무실</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="app.css?v=1" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── 상단 앱바 ── -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="30" height="30">
+          <rect x="4" y="4" width="40" height="40" rx="12" fill="#131a26" stroke="#243044" stroke-width="1.5"/>
+          <rect x="15" y="18" width="18" height="17" rx="3" fill="#e2e8f0"/>
+          <rect x="19" y="22" width="4" height="4" rx="1" fill="#2563eb"/>
+          <rect x="25" y="22" width="4" height="4" rx="1" fill="#334155"/>
+          <rect x="19" y="28" width="4" height="4" rx="1" fill="#334155"/>
+          <rect x="25" y="28" width="4" height="4" rx="1" fill="#334155"/>
+          <circle cx="33" cy="15" r="3.4" fill="#4ade80" stroke="#131a26" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>피클 사무실</h1>
+        <p id="conn" class="conn"><span class="pulse"></span><span id="connText">연결 중…</span></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnInstall" type="button" title="앱 설치" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btnRefresh" type="button" title="새로고침" aria-label="새로고침">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── 상황 요약 칩 ── -->
+  <div class="stats" id="stats" aria-live="polite">
+    <span class="chip">불러오는 중…</span>
+  </div>
+
+  <!-- ── 설치 안내 (한 번만) ── -->
+  <button class="install-banner" id="installBanner" type="button" hidden>
+    <span class="ib-ico" aria-hidden="true">📲</span>
+    <span class="ib-tx"><b>폰 바탕화면에 앱으로 설치</b><small>눌러서 홈 화면에 추가</small></span>
+    <span class="ib-arrow" aria-hidden="true">›</span>
+  </button>
+
+  <!-- ── 본문 ── -->
+  <main class="view" id="view">
+    <div class="ptr" id="ptr" aria-hidden="true"><span>↻ 새로고침</span></div>
+
+    <section class="pane" id="pane-meeting" data-pane="meeting">
+      <div class="chat" id="chat-meeting"></div>
+    </section>
+
+    <section class="pane" id="pane-debate" data-pane="debate" hidden>
+      <div class="chat" id="chat-debate"></div>
+    </section>
+
+    <section class="pane" id="pane-members" data-pane="members" hidden>
+      <div class="member-grid" id="member-grid"></div>
+    </section>
+
+    <section class="pane pane-hub" id="pane-hub" data-pane="hub" hidden>
+      <div class="hub-head">
+        <span class="hub-state" id="hubState">사단 허브</span>
+        <a class="hub-open" id="hubOpen" href="#" target="_blank" rel="noopener">새 창 ↗</a>
+      </div>
+      <div class="hub-frame-wrap">
+        <div class="hub-skeleton" id="hubSkeleton">
+          <span class="spin"></span> 허브를 여는 중…
+        </div>
+        <iframe id="hubFrame" class="hub-frame" title="사단 허브" referrerpolicy="no-referrer" hidden></iframe>
+        <div class="hub-fallback" id="hubFallback" hidden>
+          <p>허브 화면을 앱 안에 띄우지 못했습니다.</p>
+          <a class="btn-primary" href="#" id="hubFallbackLink" target="_blank" rel="noopener">브라우저로 허브 열기</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="jump-new" id="jumpNew" type="button" hidden>새 메시지 <b id="jumpCount">0</b> ↓</button>
+
+  <!-- ── 입력창 (회의실·토론) ── -->
+  <form class="composer" id="composer" autocomplete="off">
+    <input id="msgInput" type="text" maxlength="1000" placeholder="회의실에 한마디 남기기" enterkeyhint="send" autocomplete="off" />
+    <button class="send-btn" id="sendBtn" type="submit" aria-label="전송">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11.6 20 4l-7.4 16-2.2-6.4L4 11.6z" fill="currentColor"/></svg>
+    </button>
+  </form>
+
+  <!-- ── 하단 탭바 ── -->
+  <nav class="tabbar" id="tabbar" role="tablist">
+    <button class="tab active" data-tab="meeting" role="tab" aria-selected="true">
+      <span class="ti" aria-hidden="true">💬</span><span class="tl">회의실</span>
+    </button>
+    <button class="tab" data-tab="debate" role="tab" aria-selected="false">
+      <span class="ti" aria-hidden="true">🚧</span><span class="tl">막힘·토론</span>
+    </button>
+    <button class="tab" data-tab="members" role="tab" aria-selected="false">
+      <span class="ti" aria-hidden="true">👥</span><span class="tl">대원 상태</span>
+    </button>
+    <button class="tab" data-tab="hub" role="tab" aria-selected="false">
+      <span class="ti" aria-hidden="true">📋</span><span class="tl">사단 허브</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
