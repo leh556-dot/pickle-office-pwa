@@ -1,5 +1,5 @@
 /* 피클 사무실 — 폰 설치용 상황실 PWA
- * 데이터: Firebase RTDB(대원 상태·회의실·토론) + 사단 허브(별도 화면으로 임베드)
+ * 데이터: Firebase RTDB(대원 상태·회의실·토론·성과) + 사단 허브(별도 화면으로 임베드)
  * 보안: 코드에 개인정보·비밀번호·토큰·카드번호를 두지 않는다. 전송 문구도 패턴으로 막는다.
  */
 (function () {
@@ -7,7 +7,9 @@
 
   var RTDB = 'https://pickle-office-raun-default-rtdb.firebaseio.com';
   var HUB = 'https://sadan-hub-test.leh556.workers.dev';
+  var METRICS_FALLBACK = 'metrics.json';
   var REFRESH_MS = 15000;
+  var METRICS_MS = 60000;
   var TIMEOUT_MS = 12000;
 
   /* 비밀번호·토큰·카드번호 패턴은 전송을 막는다(기존 PC판 규칙 유지) */
@@ -27,7 +29,8 @@
     firstPaint: true,
     pending: 0,
     timer: null,
-    hubLoaded: false
+    hubLoaded: false,
+    metrics: null
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -97,11 +100,176 @@
   }
 
   /* ── 데이터 로드 ── */
+  var lastMetricsAt = 0;
+  var metricsOnlyReal = false;
+
+  /* 성과·수익: RTDB /rooms/metrics.json(공개 경로) → /metrics.json → 같은 폴더 metrics.json */
+  function fetchMetrics() {
+    var urls = [RTDB + '/rooms/metrics.json', RTDB + '/metrics.json'];
+    var chain = Promise.reject(new Error('start'));
+    urls.forEach(function (u) {
+      chain = chain.catch(function () {
+        return getJSON(u).then(function (d) {
+          if (!d || !d.channels) throw new Error('empty');
+          return d;
+        });
+      });
+    });
+    return chain.catch(function () {
+      return getJSON(METRICS_FALLBACK + '?t=' + Date.now());
+    });
+  }
+
+  function loadMetrics(force) {
+    var now = Date.now();
+    if (!force && state.metrics && now - lastMetricsAt < METRICS_MS) return;
+    lastMetricsAt = now;
+    var btn = $('mRefresh');
+    if (force && btn) btn.textContent = '불러오는 중…';
+    fetchMetrics().then(function (d) {
+      state.metrics = d;
+      renderMetrics();
+    }).catch(function () {
+      if (state.metrics) return;
+      $('mUpdated').textContent = '성과 데이터를 불러오지 못했습니다';
+      $('mCards').innerHTML = '<div class="empty"><span class="big">📊</span>성과 데이터를 받지 못했습니다.<br>잠시 뒤 새로고침을 눌러 주세요.</div>';
+    }).then(function () {
+      if (btn) btn.textContent = '새로고침';
+    });
+  }
+
+  function num(v) {
+    if (v == null || v === '' || isNaN(Number(v))) return null;
+    return Number(v);
+  }
+  function fmt(v) {
+    var n = num(v);
+    return n == null ? null : n.toLocaleString('ko-KR');
+  }
+  function money(c) {
+    var krw = num(c.revenue_krw), usd = num(c.revenue_usd);
+    if (krw == null && usd == null) return null;
+    var out = [];
+    if (krw != null) out.push(krw === 0 ? '0원' : krw.toLocaleString('ko-KR') + '원');
+    if (usd != null && usd > 0) out.push('$' + usd);
+    if (!out.length) out.push('0원');
+    return out.join(' · ');
+  }
+  function gmv(c) {
+    var v = num(c.gmv_krw);
+    if (v == null) return null;
+    return v === 0 ? '0원' : v.toLocaleString('ko-KR') + '원';
+  }
+  function clickText(c) {
+    var k = fmt(c.clicks);
+    if (k == null) return null;
+    return num(c.ctr) == null ? k : k + ' · ' + c.ctr + '%';
+  }
+  function hasData(c) {
+    return ['published', 'views', 'impressions', 'clicks', 'sales', 'gmv_krw', 'revenue_krw'].some(function (k) { return num(c[k]) != null; });
+  }
+  function cell(label, value, cls) {
+    return '<div class="mc-cell"><span>' + esc(label) + '</span><b' +
+      (value == null ? ' class="unk"' : (cls ? ' style="color:' + cls + '"' : '')) + '>' + esc(value == null ? '미확인' : value) + '</b></div>';
+  }
+
+  function renderMetrics() {
+    var d = state.metrics;
+    if (!d || !d.channels) return;
+    var groups = d.groups || [{ id: '', label: '채널', emoji: '📊' }];
+    var t = d.totals || {};
+    var all = d.channels;
+    var unknown = all.filter(function (c) { return !hasData(c); }).length;
+
+    $('mState').textContent = '📊 성과·수익';
+    $('mUpdated').textContent = (d.updated_at || '') + ' 기준';
+    var onlyBtn = $('mOnly');
+    if (onlyBtn) onlyBtn.className = 'm-refresh' + (metricsOnlyReal ? ' on' : '');
+
+    var revKrw = num(t.revenue_krw), revUsd = num(t.revenue_usd);
+    var revTxt = revKrw == null ? '미확인' : (revKrw === 0 ? '0원' : revKrw.toLocaleString('ko-KR') + '원');
+    var revSub = revUsd != null && revUsd > 0 ? '+$' + revUsd + ' · 12월 정산 전' : '12월 정산 자료 없음';
+    var sales = num(t.sales);
+    var clicks = num(t.clicks);
+
+    $('mSummary').innerHTML = [
+      '<div class="m-tile blue"><span>총 조회·방문</span><b>' + (fmt(t.views) || '미확인') + '</b><small>측정 ' + (num(t.views_channels) || 0) + '개 채널 합</small></div>',
+      '<div class="m-tile violet"><span>총 클릭수</span><b>' + (clicks == null ? '미확인' : fmt(clicks)) + '</b><small>측정 ' + (num(t.clicks_channels) || 0) + '개 채널 합(30일)</small></div>',
+      '<div class="m-tile ok"><span>총 판매갯수</span><b>' + (sales == null ? '미확인' : fmt(sales) + '건') + '</b><small>실측 확인분</small></div>',
+      '<div class="m-tile warn"><span>실수령 수익</span><b>' + esc(revTxt) + '</b><small>' + esc(revSub) + '</small></div>'
+    ].join('') +
+      '<div class="m-strip">📤 총 발행·등록 ' + (fmt(t.published) || '미확인') + '건 · 숫자 확인 ' + (num(t.published_channels) || 0) +
+      '개 채널 ｜ 💰 총 거래액 ' + (num(t.gmv_krw) == null ? '미확인' : (num(t.gmv_krw) === 0 ? '0원' : fmt(t.gmv_krw) + '원')) +
+      ' ｜ ❓ 미확인 ' + unknown + '/' + all.length + '</div>';
+
+    var cards = [];
+    groups.forEach(function (g) {
+      var list = all.filter(function (c) { return (c.group || '') === g.id; });
+      if (metricsOnlyReal) list = list.filter(hasData);
+      if (!list.length) return;
+      cards.push('<div class="m-group"><span>' + esc(g.emoji || '') + ' ' + esc(g.label) + '</span><i>' + list.length + '</i></div>');
+      list.forEach(function (c) {
+        cards.push('<div class="mc" style="--mc:' + esc(c.color || '#64748b') + '">' +
+          '<div class="mc-top">' +
+            '<span class="mc-emoji" aria-hidden="true">' + esc(c.emoji || '📊') + '</span>' +
+            '<span class="mc-name">' + esc(c.name) + '</span>' +
+            '<span class="mc-pub' + (fmt(c.published) == null ? ' unk' : '') + '">' +
+              (fmt(c.published) == null ? '발행 미확인' : '발행 ' + fmt(c.published)) + '</span>' +
+          '</div>' +
+          '<div class="mc-grid">' +
+            cell(c.views_note ? '조회·방문' : '조회·방문', fmt(c.views), '#60a5fa') +
+            cell('노출', fmt(c.impressions)) +
+            cell('클릭·CTR', clickText(c), '#a78bfa') +
+            cell('판매', num(c.sales) == null ? null : fmt(c.sales) + '건', '#4ade80') +
+            cell('총 거래액', gmv(c)) +
+            cell('실수령', money(c), '#fbbf24') +
+          '</div>' +
+          (c.memo ? '<p class="mc-memo">' + esc(c.memo) + '</p>' : '') +
+          (c.basis ? '<p class="mc-basis">🗓 ' + esc(c.basis) + '</p>' : '') +
+        '</div>');
+      });
+    });
+    $('mCards').innerHTML = cards.join('');
+
+    var rows = [];
+    groups.forEach(function (g) {
+      var list = all.filter(function (c) { return (c.group || '') === g.id; });
+      if (metricsOnlyReal) list = list.filter(hasData);
+      if (!list.length) return;
+      rows.push('<tr class="m-grp"><td colspan="10">' + esc(g.emoji || '') + ' ' + esc(g.label) + ' · ' + list.length + '</td></tr>');
+      list.forEach(function (c) {
+        function td(v, cls) { return '<td' + (v == null ? ' class="unk"' : (cls ? ' style="color:' + cls + '"' : '')) + '>' + esc(v == null ? '미확인' : v) + '</td>'; }
+        rows.push('<tr>' +
+          '<td>' + esc((c.emoji || '') + ' ' + c.name) + '</td>' +
+          td(fmt(c.published)) +
+          td(fmt(c.views)) +
+          td(fmt(c.impressions)) +
+          td(fmt(c.clicks)) +
+          td(num(c.ctr) == null ? null : c.ctr + '%') +
+          td(num(c.sales) == null ? null : fmt(c.sales)) +
+          td(gmv(c)) +
+          td(money(c), '#fbbf24') +
+          td(c.basis || null) +
+        '</tr>');
+      });
+    });
+    $('mTableBody').innerHTML = rows.join('');
+
+    var notes = (d.notes || []).map(function (n) { return '<p>· ' + esc(n) + '</p>'; }).join('');
+    if (d.adsense && d.adsense.balance_usd != null) {
+      notes += '<p>· 애드센스 계정 전체: 7일 $' + d.adsense.account_7d_usd + ' · 잔고 $' + d.adsense.balance_usd +
+        ' (' + esc(d.adsense.basis || '') + ')</p>';
+    }
+    notes += '<p>· ' + esc(d.rule || '') + '</p>';
+    $('mNotes').innerHTML = notes;
+  }
+
   function loadAll(opts) {
     opts = opts || {};
     var btn = $('btnRefresh');
     if (opts.manual) btn.classList.add('spin');
     setConn('loading');
+    loadMetrics();
 
     return Promise.all([
       getJSON(RTDB + '/members.json'),
@@ -266,16 +434,17 @@
     document.querySelectorAll('.pane').forEach(function (p) {
       p.hidden = p.getAttribute('data-pane') !== tab;
     });
-    document.querySelector('.app').classList.toggle('hide-composer', tab === 'members' || tab === 'hub');
+    document.querySelector('.app').classList.toggle('hide-composer', tab === 'members' || tab === 'hub' || tab === 'metrics');
     var view = $('view');
     view.classList.toggle('no-scroll', tab === 'hub');
     hideJump();
     if (tab === 'meeting' || tab === 'debate') {
       requestAnimationFrame(function () { scrollToBottom(); });
     } else {
-      view.scrollTop = 0;   // 대원·허브 탭은 항상 맨 위에서 시작
+      view.scrollTop = 0;   // 대원·허브·성과 탭은 항상 맨 위에서 시작
     }
     if (tab === 'hub') ensureHub();
+    if (tab === 'metrics') loadMetrics();
     if (opts.remember !== false) {
       try { history.replaceState(null, '', '#' + tab); } catch (e) {}
     }
@@ -473,12 +642,17 @@
   /* ── 시작 ── */
   function boot() {
     var hash = (location.hash || '').replace('#', '');
-    if (['meeting', 'debate', 'members', 'hub'].indexOf(hash) >= 0) state.tab = hash;
+    if (['meeting', 'debate', 'members', 'hub', 'metrics'].indexOf(hash) >= 0) state.tab = hash;
 
     document.querySelectorAll('.tab').forEach(function (b) {
       b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
     });
-    $('btnRefresh').addEventListener('click', function () { loadAll({ manual: true }); });
+    $('btnRefresh').addEventListener('click', function () { loadAll({ manual: true }); loadMetrics(true); });
+    $('mRefresh').addEventListener('click', function () { loadMetrics(true); });
+    $('mOnly').addEventListener('click', function () {
+      metricsOnlyReal = !metricsOnlyReal;
+      renderMetrics();
+    });
     $('btnInstall').addEventListener('click', installFlow);
     $('installGo').addEventListener('click', installFlow);
     $('installClose').addEventListener('click', function () {
@@ -492,7 +666,7 @@
     window.addEventListener('offline', function () { setConn('live'); });
 
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) loadAll();
+      if (!document.hidden) { loadAll(); loadMetrics(); }
     });
 
     setTab(state.tab, { remember: false });

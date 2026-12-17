@@ -17,7 +17,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-<link rel="stylesheet" href="app.css?v=5" />
+<link rel="stylesheet" href="app.css?v=6" />
 </head>
 <body>
 
@@ -100,6 +100,26 @@
       </div>
     </section>
 
+    <section class="pane pane-metrics" id="pane-metrics" data-pane="metrics" hidden>
+      <div class="m-head">
+        <span class="m-state" id="mState">성과·수익</span>
+        <span class="m-upd" id="mUpdated">불러오는 중…</span>
+        <button class="m-refresh" id="mOnly" type="button">실측만</button>
+        <button class="m-refresh" id="mRefresh" type="button">새로고침</button>
+      </div>
+      <div class="m-sum" id="mSummary"></div>
+      <div class="m-cards" id="mCards"></div>
+      <div class="m-table-wrap" id="mTableWrap">
+        <table class="m-table" id="mTable">
+          <thead>
+            <tr><th>채널</th><th>발행</th><th>조회·방문</th><th>노출</th><th>클릭</th><th>CTR</th><th>판매</th><th>총 거래액</th><th>실수령</th><th>기준</th></tr>
+          </thead>
+          <tbody id="mTableBody"></tbody>
+        </table>
+      </div>
+      <div class="m-notes" id="mNotes"></div>
+    </section>
+
   </main>
 
   <button class="jump-new" id="jumpNew" type="button" hidden>새 메시지 <b id="jumpCount">0</b> ↓</button>
@@ -126,11 +146,14 @@
     <button class="tab" data-tab="hub" role="tab" aria-selected="false">
       <span class="ti" aria-hidden="true">📋</span><span class="tl">사단 허브</span>
     </button>
+    <button class="tab" data-tab="metrics" role="tab" aria-selected="false">
+      <span class="ti" aria-hidden="true">📊</span><span class="tl">성과·수익</span>
+    </button>
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

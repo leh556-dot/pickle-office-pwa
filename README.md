@@ -14,6 +14,7 @@ PC용 `피클-사무실-상황실.html`을 폰 세로 화면(375~390px) 기준�
 | 🚧 막힘·토론 | RTDB `rooms/debate/messages` |
 | 👥 대원 상태 | RTDB `members` — 상태(작업 중·회의 중·대기·자리 비움)별 정렬, 현재 작업·최근 한마디 |
 | 📋 사단 허브 | 사단 허브(Cloudflare Worker) 화면을 앱 안에 그대로 띄움 (CORS 미허용 → iframe) |
+| 📊 성과·수익 | RTDB `rooms/metrics.json` 채널별 발행·조회·노출·클릭·판매·총 거래액·실수령 표. 확인 안 된 값은 [미확인] |
 
 15초 자동 새로고침, 당겨서 새로고침, 화면 복귀 시 즉시 갱신, 오프라인 시 마지막 화면 유지(앱 껍데기 캐시).
 
@@ -26,6 +27,7 @@ app.js          데이터 로드·렌더·전송·설치 배너·서비스 워�
 manifest.json   name 피클 사무실 / standalone / theme #2563eb
 sw.js           앱 껍데기 캐시 (외부 API는 캐시하지 않음)
 icons/          icon-192, icon-512, icon-maskable-512, apple-touch-icon
+metrics.json    성과·수익 폴백 데이터(RTDB가 막힐 때) — 실측값만, 미확인은 값 없음
 tools/make_icons.py   아이콘 생성 스크립트 (PIL 도형)
 tools/shot.py         390×844 브라우저 검증 스크립트 (로컬에 chromium 필요)
 robots.txt / .nojekyll
@@ -40,6 +42,7 @@ robots.txt / .nojekyll
 ## 보안
 
 - 코드에 개인정보·이메일·전화번호·카드번호·API 키·토큰을 넣지 않는다.
+- 성과 데이터는 채널별 숫자만 넣는다. 계정명·이메일·정산계좌는 넣지 않는다.
 - 회의실 전송 시 비밀번호·토큰·카드번호 패턴은 자동 차단한다(기존 PC판 규칙 유지).
 - 사단 허브 접근 열쇠는 코드에 넣지 않는다. 허브는 자체 화면을 그대로 임베드하며, 그 화면이 스스로 인증한다.
 
