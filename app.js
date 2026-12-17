@@ -272,6 +272,8 @@
     hideJump();
     if (tab === 'meeting' || tab === 'debate') {
       requestAnimationFrame(function () { scrollToBottom(); });
+    } else {
+      view.scrollTop = 0;   // 대원·허브 탭은 항상 맨 위에서 시작
     }
     if (tab === 'hub') ensureHub();
     if (opts.remember !== false) {
