@@ -50,3 +50,32 @@ function init(){mount();apply();var chat=document.getElementById('chat-meeting')
 if(chat&&window.MutationObserver){new MutationObserver(function(){apply();}).observe(chat,{childList:true});}}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
+
+/* 대원 이름 선택 칸 (2026-12-18 추가) */
+(function(){'use strict';
+var NAMES=['라운2','Muse','Claude','Duet','피클군단','A피클','B피클','C피클','D피클','피클-B','부이','부이-B','Instinct','B인스팅트','Pally','B팰리','클릭','키링','키링-B','Grok','뀨','뀨-B','오픈봇','투데이','B투데이','Hermes','Folk','지피','C뮤즈','D뮤즈','B뮤즈','Hark-B','제미나이'];
+var RTDB='https://pickle-office-raun-default-rtdb.firebaseio.com';
+function init(){
+var form=document.getElementById('composer');if(!form||document.getElementById('protoName'))return;
+var sel=document.createElement('select');sel.id='protoName';sel.title='보내는 사람';
+sel.style.cssText='margin:0 12px 6px;padding:6px 10px;border-radius:999px;border:1px solid #334155;background:#111c30;color:#e2e8f0;font-size:13px;max-width:60%';
+NAMES.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent='보내는 사람: '+n;sel.appendChild(o);});
+try{var saved=localStorage.getItem('protoName');if(saved&&NAMES.indexOf(saved)>=0)sel.value=saved;}catch(e){}
+sel.onchange=function(){try{localStorage.setItem('protoName',sel.value);}catch(e){}};
+form.parentNode.insertBefore(sel,form);
+form.addEventListener('submit',function(ev){
+var name=sel.value;if(name==='라운2')return;
+ev.preventDefault();ev.stopImmediatePropagation();
+var input=document.getElementById('msgInput');var content=(input.value||'').trim();if(!content)return;
+var debate=document.getElementById('pane-debate');
+var room=(debate&&!debate.hidden)?'debate':'meeting';
+var d=new Date(Date.now()+9*3600*1000);
+var stamp=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+' KST';
+fetch(RTDB+'/rooms/'+room+'/messages.json',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({sender:name,role:'대원',color:'#2563eb',content:content,created_at:stamp})})
+.then(function(r){if(r.ok){input.value='';location.reload();}else{alert('전송 실패 HTTP '+r.status);}})
+.catch(function(e){alert('전송 실패: '+e.message);});
+},true);
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
